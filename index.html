@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>소비성향 MBTI | 나의 소비 유형 테스트</title>
+    <meta name="description" content="12문항으로 알아보는 나의 소비 유형! 나는 어떤 소비 성향을 가지고 있을까?" />
+    <meta property="og:title" content="나의 소비성향 MBTI는?" />
+    <meta property="og:description" content="12문항으로 알아보는 나의 소비 유형 테스트" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ====== RESET & BASE ====== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #0f0a1e;
+            color: #e8e0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ====== ANIMATED BACKGROUND ====== */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .35;
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+
+        .bg-orbs .orb:nth-child(1) {
+            width: 350px;
+            height: 350px;
+            background: #7C4DFF;
+            top: -80px;
+            left: -60px;
+            animation-duration: 14s;
+        }
+
+        .bg-orbs .orb:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: #FF6B9D;
+            top: 40%;
+            right: -80px;
+            animation-duration: 10s;
+            animation-delay: -3s;
+        }
+
+        .bg-orbs .orb:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: #00E5FF;
+            bottom: -60px;
+            left: 30%;
+            animation-duration: 16s;
+            animation-delay: -6s;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-20px, 20px) scale(.95);
+            }
+        }
+
+        /* ====== CONTAINER ====== */
+        .app {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ====== SCREEN TRANSITIONS ====== */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeSlideIn .5s ease-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ====== START SCREEN ====== */
+        #startScreen {
+            justify-content: center;
+            min-height: 90vh;
+            text-align: center;
+            gap: 28px;
+        }
+
+        .hero-emoji {
+            font-size: 72px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #7C4DFF, #FF6B9D, #00E5FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: #b0a4c8;
+            line-height: 1.6;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .hero-tags span {
+            background: rgba(124, 77, 255, .15);
+            border: 1px solid rgba(124, 77, 255, .3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: .82rem;
+            color: #c4b5ff;
+        }
+
+        /* ====== CTA BUTTON ====== */
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7C4DFF, #a855f7);
+            box-shadow: 0 4px 24px rgba(124, 77, 255, .4);
+            transition: all .25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #FF6B9D, #7C4DFF);
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(124, 77, 255, .5);
+        }
+
+        .btn-cta:hover::before {
+            opacity: 1;
+        }
+
+        .btn-cta:active {
+            transform: scale(.97);
+        }
+
+        .btn-cta span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== QUESTION SCREEN ====== */
+        #questionScreen {
+            padding-top: 16px;
+            gap: 24px;
+            min-height: 90vh;
+        }
+
+        /* Progress */
+        .progress-wrap {
+            width: 100%;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: .85rem;
+            color: #9a8dba;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(124, 77, 255, .15);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width .4s ease;
+            background: linear-gradient(90deg, #7C4DFF, #FF6B9D);
+        }
+
+        /* Question card */
+        .q-card {
+            width: 100%;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .q-number {
+            font-size: .85rem;
+            color: #7C4DFF;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 28px;
+            color: #f0eaf8;
+        }
+
+        /* Choices */
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .choice-btn {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1.5px solid rgba(124, 77, 255, .25);
+            border-radius: 16px;
+            background: rgba(124, 77, 255, .06);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 500;
+            color: #d4c8f0;
+            text-align: left;
+            transition: all .25s ease;
+            line-height: 1.5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(124, 77, 255, .2), rgba(255, 107, 157, .15));
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .choice-btn:hover {
+            border-color: rgba(124, 77, 255, .5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(124, 77, 255, .2);
+        }
+
+        .choice-btn:hover::before {
+            opacity: 1;
+        }
+
+        .choice-btn.selected {
+            border-color: #7C4DFF;
+            background: rgba(124, 77, 255, .2);
+            box-shadow: 0 0 24px rgba(124, 77, 255, .3);
+        }
+
+        .choice-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Nav */
+        .q-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-back {
+            padding: 12px 24px;
+            border: 1.5px solid rgba(255, 255, 255, .12);
+            border-radius: 12px;
+            background: transparent;
+            color: #9a8dba;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: all .2s;
+        }
+
+        .btn-back:hover {
+            border-color: rgba(255, 255, 255, .25);
+            color: #d4c8f0;
+        }
+
+        /* ====== LOADING SCREEN ====== */
+        #loadingScreen {
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            gap: 28px;
+            text-align: center;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid rgba(124, 77, 255, .15);
+            border-top-color: #7C4DFF;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            color: #b0a4c8;
+            font-weight: 500;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0% {
+                content: '';
+            }
+
+            25% {
+                content: '.';
+            }
+
+            50% {
+                content: '..';
+            }
+
+            75% {
+                content: '...';
+            }
+        }
+
+        /* ====== RESULT SCREEN ====== */
+        #resultScreen {
+            padding-top: 24px;
+            gap: 24px;
+            padding-bottom: 48px;
+        }
+
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(124, 77, 255, .2), rgba(255, 107, 157, .15));
+            border: 1px solid rgba(124, 77, 255, .3);
+            border-radius: 24px;
+            padding: 8px 18px;
+            font-size: .82rem;
+            font-weight: 600;
+            color: #c4b5ff;
+        }
+
+        .result-emoji {
+            font-size: 5rem;
+            margin-bottom: 8px;
+            animation: bounce .6s ease-out;
+            display: flex;
+            justify-content: center;
+        }
+
+        .result-emoji img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(124, 77, 255, 0.4);
+        }
+
+        .result-type {
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, #7C4DFF, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #f0eaf8;
+            text-align: center;
+        }
+
+        /* Result card */
+        .result-card {
+            width: 100%;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .result-card h3 {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #7C4DFF;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-card p {
+            font-size: .92rem;
+            line-height: 1.7;
+            color: #c8bce0;
+        }
+
+        /* Gauge bars */
+        .gauge-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .gauge-item {}
+
+        .gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: .82rem;
+            margin-bottom: 6px;
+        }
+
+        .gauge-label-l {
+            color: #c4b5ff;
+            font-weight: 600;
+        }
+
+        .gauge-label-r {
+            color: #FF6B9D;
+            font-weight: 600;
+        }
+
+        .gauge-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 107, 157, .2);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+            background: linear-gradient(90deg, #7C4DFF, #a855f7);
+        }
+
+        .gauge-pct {
+            text-align: center;
+            font-size: .78rem;
+            color: #9a8dba;
+            margin-top: 4px;
+        }
+
+        /* Pros / Cons pills */
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: .82rem;
+            font-weight: 500;
+        }
+
+        .pill.good {
+            background: rgba(0, 229, 255, .12);
+            border: 1px solid rgba(0, 229, 255, .25);
+            color: #00E5FF;
+        }
+
+        .pill.bad {
+            background: rgba(255, 107, 157, .12);
+            border: 1px solid rgba(255, 107, 157, .25);
+            color: #FF6B9D;
+        }
+
+        /* Advice */
+        .advice-box {
+            background: linear-gradient(135deg, rgba(124, 77, 255, .12), rgba(0, 229, 255, .08));
+            border: 1px solid rgba(124, 77, 255, .2);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #e8e0f0;
+            font-weight: 500;
+        }
+
+        /* Match row */
+        .match-row {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .match-card {
+            flex: 1;
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .match-card.good-match {
+            background: rgba(0, 229, 255, .06);
+        }
+
+        .match-card.bad-match {
+            background: rgba(255, 107, 157, .06);
+        }
+
+        .match-card .match-label {
+            font-size: .78rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .match-card.good-match .match-label {
+            color: #00E5FF;
+        }
+
+        .match-card.bad-match .match-label {
+            color: #FF6B9D;
+        }
+
+        .match-card .match-type {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #f0eaf8;
+        }
+
+        /* Coupang Partners */
+        .coupang-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .coupang-section h3 {
+            font-size: .9rem;
+            color: #9a8dba;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .coupang-banner-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(124, 77, 255, 0.4);
+            min-height: 80px;
+            color: #9a8dba;
+            font-size: 0.85rem;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        .coupang-banner-wrap iframe {
+            max-width: 100%;
+            border: none;
+        }
+
+        /* IFRAME 형태 배너 최적화 */
+        .coupang-banner-wrap img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        /* 이미지 형태 배너 최적화 */
+        .coupang-notice {
+            font-size: 0.7rem;
+            color: #6b5e85;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Share */
+        .share-section {
+            width: 100%;
+            text-align: center;
+        }
+
+        .share-section h3 {
+            font-size: .9rem;
+            color: #9a8dba;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .share-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-share {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .05);
+            color: #d4c8f0;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .85rem;
+            font-weight: 600;
+            transition: all .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-share:hover {
+            border-color: rgba(124, 77, 255, .4);
+            background: rgba(124, 77, 255, .1);
+            transform: translateY(-2px);
+        }
+
+        .btn-share.copied {
+            border-color: #00E5FF;
+            color: #00E5FF;
+        }
+
+        .btn-retry {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7C4DFF, #a855f7);
+            box-shadow: 0 4px 20px rgba(124, 77, 255, .35);
+            transition: all .25s;
+        }
+
+        .btn-retry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(124, 77, 255, .45);
+        }
+
+        /* ====== TOAST ====== */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(15, 10, 30, .92);
+            border: 1px solid rgba(124, 77, 255, .3);
+            backdrop-filter: blur(12px);
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: .9rem;
+            font-weight: 600;
+            color: #c4b5ff;
+            z-index: 100;
+            opacity: 0;
+            transition: all .35s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ====== UTILITY ====== */
+        .mt-8 {
+            margin-top: 8px;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background orbs -->
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="app">
+
+        <!-- ===== START SCREEN ===== -->
+        <div class="screen active" id="startScreen">
+            <div class="hero-emoji">💸</div>
+            <h1 class="hero-title">나의 소비성향<br />MBTI는?</h1>
+            <p class="hero-sub">12가지 질문으로 알아보는<br />당신만의 소비 유형 테스트</p>
+            <div class="hero-tags">
+                <span>💰 소비동기</span>
+                <span>🎯 구매판단</span>
+                <span>⚡ 소비결정</span>
+                <span>📊 소비패턴</span>
+            </div>
+            <button class="btn-cta" id="btnStart" onclick="startTest()">
+                <span>테스트 시작하기 →</span>
+            </button>
+            <p style="font-size:.78rem;color:#6b5e85;">약 2분 소요 · 총 12문항</p>
+        </div>
+
+        <!-- ===== QUESTION SCREEN ===== -->
+        <div class="screen" id="questionScreen">
+            <div class="progress-wrap">
+                <div class="progress-info">
+                    <span id="progressLabel">Q1 / 12</span>
+                    <span id="progressPct">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="q-card">
+                <div class="q-number" id="qNumber">Q1</div>
+                <div class="q-text" id="qText"></div>
+                <div class="choices" id="choices"></div>
+            </div>
+            <div class="q-nav">
+                <button class="btn-back" id="btnBack" onclick="goBack()" style="display:none;">← 이전</button>
+            </div>
+        </div>
+
+        <!-- ===== LOADING SCREEN ===== -->
+        <div class="screen" id="loadingScreen">
+            <div class="loader"></div>
+            <div class="loading-text">당신의 소비 유형을 분석 중<span class="loading-dots"></span></div>
+        </div>
+
+        <!-- ===== RESULT SCREEN ===== -->
+        <div class="screen" id="resultScreen">
+            <div class="result-badge">🏷️ 나의 소비성향 MBTI 결과</div>
+            <div class="result-emoji" id="resEmoji"></div>
+            <div class="result-type" id="resType"></div>
+            <div class="result-title" id="resTitle"></div>
+
+            <!-- 성향 그래프 -->
+            <div class="result-card w-full">
+                <h3>📊 성향 분석</h3>
+                <div class="gauge-list" id="gaugeList"></div>
+            </div>
+
+            <!-- 설명 -->
+            <div class="result-card w-full">
+                <h3>📝 나의 소비 특징</h3>
+                <p id="resDesc"></p>
+            </div>
+
+            <!-- 장점 / 단점 -->
+            <div class="result-card w-full">
+                <h3>✨ 장점</h3>
+                <div class="pill-list" id="resStrengths"></div>
+                <h3 class="mt-8" style="margin-top:16px;">⚠️ 주의할 점</h3>
+                <div class="pill-list" id="resWeaknesses"></div>
+            </div>
+
+            <!-- 조언 -->
+            <div class="advice-box w-full" id="resAdvice"></div>
+
+            <!-- 궁합 -->
+            <div class="match-row">
+                <div class="match-card good-match">
+                    <div class="match-label">💚 찰떡 궁합</div>
+                    <div class="match-type" id="resBest"></div>
+                </div>
+                <div class="match-card bad-match">
+                    <div class="match-label">💔 상극 유형</div>
+                    <div class="match-type" id="resWorst"></div>
+                </div>
+            </div>
+
+            <!-- 쿠팡 파트너스 추천 (여기에 배너 코드를 삽입하세요) -->
+            <div class="coupang-section">
+                <h3>🛒 당신의 성향에 딱 맞는 추천 아이템</h3>
+                <div class="coupang-banner-wrap"
+                    style="padding: 0; background: transparent; border: none; min-height: auto;">
+                    <a id="resCoupang" href="#" target="_blank" rel="noopener"
+                        style="display:flex; align-items:center; justify-content:center; width:100%; text-decoration:none;">
+                        <span
+                            style="font-size: 1.05rem; font-weight: 700; background: linear-gradient(135deg, #7C4DFF, #a855f7); color:#fff; padding: 14px 28px; border-radius: 14px; box-shadow: 0 4px 16px rgba(124,77,255,0.3); transition: all 0.2s; width: 100%; max-width: 340px;">
+                            🎁 맞춤 추천 아이템 보러가기
+                        </span>
+                    </a>
+                </div>
+                <p class="coupang-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+            </div>
+
+            <!-- 공유 -->
+            <div class="share-section">
+                <h3>결과 공유하기</h3>
+                <div class="share-btns">
+                    <button class="btn-share" id="btnFacebook" onclick="shareFacebook()">📘 페이스북</button>
+                    <button class="btn-share" id="btnInstagram" onclick="shareInstagram()">📸 인스타그램</button>
+                    <button class="btn-share" onclick="shareTwitter()">𝕏 트위터</button>
+                </div>
+            </div>
+
+            <button class="btn-retry" onclick="retry()">
+                🔄 다시 테스트하기
+            </button>
+        </div>
+
+    </div><!-- .app -->
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================================
+        //  DATA
+        // ============================================================
+
+        // 질문 - 축 순환 배치 (IE→SN→TF→JP 반복)
+        const questions = [
+            // Round 1
+            {
+                id: 1, axis: 'IE', question: '월급이 들어왔다! 가장 먼저 하고 싶은 소비는?',
+                choices: [{ text: '그동안 갖고 싶었던 나만의 아이템 구매 🎧', value: 'I' },
+                { text: '친구들과 분위기 좋은 맛집 예약 🍽️', value: 'E' }]
+            },
+            {
+                id: 4, axis: 'SN', question: '카페에서 음료를 고를 때?',
+                choices: [{ text: '가격 대비 양이 많고 맛있는 음료 ☕', value: 'S' },
+                { text: '비주얼이 예쁘고 분위기에 어울리는 음료 🧋', value: 'N' }]
+            },
+            {
+                id: 7, axis: 'TF', question: '마음에 드는 물건을 발견했다! 어떻게 할까?',
+                choices: [{ text: '일단 장바구니에 넣고 가격 비교 후 고민 🔍', value: 'T' },
+                { text: '지금 안 사면 후회할 것 같아서 바로 결제 💳', value: 'F' }]
+            },
+            {
+                id: 10, axis: 'JP', question: '이번 달 예산이 빠듯한데 친구가 모임에 초대하면?',
+                choices: [{ text: '"이번 달은 좀 타이트해서 패스할게" 💪', value: 'J' },
+                { text: '"인생은 한 번! 일단 가자~" 🎉', value: 'P' }]
+            },
+            // Round 2
+            {
+                id: 2, axis: 'IE', question: '새 옷을 살 때 가장 중요한 기준은?',
+                choices: [{ text: '내가 입었을 때 편하고 만족스러운지 😌', value: 'I' },
+                { text: '남들이 봤을 때 세련되고 멋져 보이는지 ✨', value: 'E' }]
+            },
+            {
+                id: 5, axis: 'SN', question: '새 가방을 고를 때 더 끌리는 건?',
+                choices: [{ text: '수납 공간이 많고 가벼운 실용적인 가방 🎒', value: 'S' },
+                { text: '살짝 불편해도 디자인이 마음에 드는 가방 👜', value: 'N' }]
+            },
+            {
+                id: 8, axis: 'TF', question: '대형 할인 행사(블프, 쇼핑 위크) 때 나는?',
+                choices: [{ text: '미리 위시리스트를 작성하고 필요한 것만 구매 📋', value: 'T' },
+                { text: '일단 둘러보다가 괜찮은 할인이 있으면 즉구매 🛒', value: 'F' }]
+            },
+            {
+                id: 11, axis: 'JP', question: '보너스/용돈을 받으면?',
+                choices: [{ text: '일단 절반 이상은 저축하고 나머지로 쓴다 🏦', value: 'J' },
+                { text: '평소에 못 했던 것들을 시원하게 즐긴다 🎊', value: 'P' }]
+            },
+            // Round 3
+            {
+                id: 3, axis: 'IE', question: '여행 기념품을 산다면?',
+                choices: [{ text: '나만 알 수 있는 소소한 물건 (엽서, 마그넷) 🧲', value: 'I' },
+                { text: 'SNS에 올려도 예쁜 인증샷용 아이템 📸', value: 'E' }]
+            },
+            {
+                id: 6, axis: 'SN', question: '가전제품을 살 때 결정적 요소는?',
+                choices: [{ text: '성능 스펙, 리뷰 평점, 가성비 📊', value: 'S' },
+                { text: '브랜드 이미지, 컬러, 인테리어와의 조화 🎨', value: 'N' }]
+            },
+            {
+                id: 9, axis: 'TF', question: '친구가 "이거 너무 예쁘지 않아?" 하면?',
+                choices: [{ text: '"그래? 근데 나한테 필요한 건 아닌데…" 🤔', value: 'T' },
+                { text: '"어디서 파는 건데?! 나도 사야겠다!" 🤩', value: 'F' }]
+            },
+            {
+                id: 12, axis: 'JP', question: '편의점에서 음료를 살 때?',
+                choices: [{ text: '이벤트 중인 가성비 음료를 선택한다 🏷️', value: 'J' },
+                { text: '딱 마시고 싶은 걸 가격 안 보고 고른다 🥤', value: 'P' }]
+            },
+        ];
+
+        // 16가지 결과
+        const results = {
+            ISTJ: {
+                type: 'ISTJ', title: '철벽 가계부 지킴이', emoji: '🛡️',
+                desc: '매달 예산을 세우고 가계부를 철저히 기록하는 당신! 필요한 것만 사고 충동구매는 거의 없어요. 가성비를 최우선으로 따지며, 비교 분석 후 신중하게 구매합니다.',
+                strengths: ['재정 관리 능력 최상', '불필요한 지출 제로', '후회 없는 구매'],
+                weaknesses: ['가끔 자신에게 너무 인색', '소소한 즐거움을 놓치기도'],
+                advice: '"가끔은 계획 밖의 작은 사치도 괜찮아요 🎁"', bestMatch: 'ENFP', worstMatch: 'ESFP', coupangLink: 'https://link.coupang.com/a/eoGarc',
+                imageUrl: 'assets/mbti_istj_1776159742182.png'
+            },
+            ISTP: {
+                type: 'ISTP', title: '가성비 연구원', emoji: '🔧',
+                desc: '필요한 게 생기면 스펙과 리뷰를 철저히 조사하는 당신! 혼자서 만족할 수 있는 아이템에 집중 투자하고, 가성비가 증명되면 과감히 지갑을 엽니다.',
+                strengths: ['효율적인 소비', '후회 없는 구매', '정보력 우수'],
+                weaknesses: ['너무 오래 고민해 타이밍을 놓침', '결정장애'],
+                advice: '"때로는 직감도 나쁘지 않아요. 3일 이상 고민했으면 그냥 사세요! 🎯"', bestMatch: 'ENFJ', worstMatch: 'ENFP', coupangLink: 'https://link.coupang.com/a/eoGfzG',
+                imageUrl: 'assets/mbti_istp_1776159754423.png'
+            },
+            ISFJ: {
+                type: 'ISFJ', title: '알뜰 살림 요정', emoji: '💝',
+                desc: '할인 행사와 쿠폰을 절대 놓치지 않는 당신! 실용적이고 오래 쓸 수 있는 물건을 선호하며, 소중한 사람을 위한 소비에는 아끼지 않습니다.',
+                strengths: ['효율적이면서도 따뜻한 소비', '쿠폰 마스터', '살림 만렙'],
+                weaknesses: ['자기 자신을 위한 소비에는 인색', '남에게만 투자'],
+                advice: '"나를 위한 선물도 꼭 챙기세요 🌷"', bestMatch: 'ENTP', worstMatch: 'ESTP', coupangLink: 'https://link.coupang.com/a/eoGbXy',
+                imageUrl: 'assets/mbti_isfj_1776159768660.png'
+            },
+            ISFP: {
+                type: 'ISFP', title: '감성 미니멀리스트', emoji: '🎨',
+                desc: '유행보다 자신만의 취향을 따르는 당신! 물건 하나를 사더라도 디자인과 감성을 중시하고, 적게 사지만 만족도가 매우 높습니다.',
+                strengths: ['후회 없는 취향 소비', '미니멀 라이프', '확고한 기준'],
+                weaknesses: ['마음에 드는 게 없으면 끝없이 헤맴', '타협을 잘 못함'],
+                advice: '"적당한 타협도 소비의 기술이에요 🎐"', bestMatch: 'ENTJ', worstMatch: 'ESTJ', coupangLink: 'https://link.coupang.com/a/eoGgvc',
+                imageUrl: 'assets/mbti_isfp_1776159781988.png'
+            },
+            INTJ: {
+                type: 'INTJ', title: '전략적 투자형 소비자', emoji: '📊',
+                desc: '소비를 투자의 관점에서 바라보는 당신! 장기적 가치가 있는 물건에 과감히 투자하고, 브랜드 가치와 리셀 가능성까지 고려합니다.',
+                strengths: ['장기적으로 현명한 소비', '투자 마인드', '전략적 사고'],
+                weaknesses: ['일상적인 소소한 즐거움을 놓침', '너무 계산적'],
+                advice: '"작은 행복도 좋은 투자예요 ☕"', bestMatch: 'ESFP', worstMatch: 'ESFJ', coupangLink: 'https://link.coupang.com/a/eoFSHA',
+                imageUrl: 'assets/mbti_intj_1776159806602.png'
+            },
+            INTP: {
+                type: 'INTP', title: '분석형 겟꿀러', emoji: '🧪',
+                desc: '구매 전 리뷰·블로그·유튜브를 샅샅이 뒤지는 당신! 논리적으로 납득이 되어야 지갑을 열며, 나만의 기준이 확고합니다.',
+                strengths: ['정보력 최강', '절대 손해 안 봄', '합리적 소비'],
+                weaknesses: ['분석 마비(Analysis Paralysis)', '결정까지 너무 오래 걸림'],
+                advice: '"완벽한 선택은 없어요. 80점이면 충분해요! 🎲"', bestMatch: 'ESFJ', worstMatch: 'ENFP', coupangLink: 'https://link.coupang.com/a/eoFVh8',
+                imageUrl: 'assets/mbti_intp_1776159821571.png'
+            },
+            INFJ: {
+                type: 'INFJ', title: '가치 소비 철학자', emoji: '🌿',
+                desc: '의미 없는 소비는 안 하는 당신! 친환경·윤리적 소비에 관심이 많고, 이야기가 있는 브랜드와 로컬 제품을 선호합니다.',
+                strengths: ['지속가능한 소비', '의미 있는 구매', '환경 의식'],
+                weaknesses: ['선택지가 제한됨', '원하는 걸 못 살 때가 있음'],
+                advice: '"때로는 가벼운 마음으로 쇼핑해도 괜찮아요 🛍️"', bestMatch: 'ESTP', worstMatch: 'ESTJ', coupangLink: 'https://link.coupang.com/a/eoF1ly',
+                imageUrl: 'assets/mbti_infj_1776159945948.png'
+            },
+            INFP: {
+                type: 'INFP', title: '몽글몽글 감성 소비러', emoji: '🦋',
+                desc: '기분에 따라 소비하는 감성 충만한 당신! 기분이 좋으면 기념 소비, 우울하면 보상 소비를 하며, 예쁘고 감성적인 아이템에 약합니다.',
+                strengths: ['소비로 삶에 기쁨을 더함', '감성 풍부', '트렌드 감각'],
+                weaknesses: ['월말 카드 명세서가 무서움', '충동 소비 위험'],
+                advice: '"위시리스트를 진지하게 만들어 보세요 📝"', bestMatch: 'ESTJ', worstMatch: 'ISTJ', coupangLink: 'https://link.coupang.com/a/eoF3yG',
+                imageUrl: 'assets/mbti_infp_1776160282434.png'
+            },
+            ESTJ: {
+                type: 'ESTJ', title: '효율 만렙 장바구니 전사', emoji: '⚡',
+                desc: '쇼핑도 계획적으로, 시간 낭비 없이 끝내는 당신! 품질과 효율을 중시하며, 정해진 예산 내에서 최고의 결과를 끌어냅니다.',
+                strengths: ['빠른 구매 결정', '합리적 소비', '추천 능력 우수'],
+                weaknesses: ['감성을 무시하고 효율만 따질 때', '여유가 없음'],
+                advice: '"가끔은 천천히 윈도우 쇼핑도 즐겨보세요 🪟"', bestMatch: 'INFP', worstMatch: 'ISFP', coupangLink: 'https://link.coupang.com/a/eoGdgm',
+                imageUrl: 'assets/mbti_estj_1776160161878.png'
+            },
+            ESTP: {
+                type: 'ESTP', title: '지금 이 순간 풀파워 소비자', emoji: '🎰',
+                desc: '좋아 보이면 바로 구매! 트렌드에 민감하고 새로운 경험에 돈을 아끼지 않는 당신! 쇼핑 자체가 취미이자 스트레스 해소입니다.',
+                strengths: ['삶의 질이 높음', '다양한 경험', '행동력 최고'],
+                weaknesses: ['월말 통장이 텅 빌 확률 높음', '계획 부재'],
+                advice: '"자동 이체 저축을 설정해 두세요 🏦"', bestMatch: 'INFJ', worstMatch: 'ISFJ', coupangLink: 'https://link.coupang.com/a/eoGhgr',
+                imageUrl: 'assets/mbti_estp_1776159864260.png'
+            },
+            ESFJ: {
+                type: 'ESFJ', title: '인간관계 투자형 소비자', emoji: '🎁',
+                desc: '선물·모임·경조사 등 인간관계를 위한 지출이 많은 당신! 다른 사람의 만족이 곧 나의 만족이며, 마음이 담긴 소비를 합니다.',
+                strengths: ['풍부한 인간관계', '따뜻한 소비', '주변 사람이 많음'],
+                weaknesses: ['나를 위한 돈은 항상 부족', '거절을 잘 못함'],
+                advice: '"남을 챙기는 만큼 나에게도 투자하세요 💎"', bestMatch: 'INTP', worstMatch: 'INTJ', coupangLink: 'https://link.coupang.com/a/eoGeyb',
+                imageUrl: 'assets/mbti_esfj_1776160175010.png'
+            },
+            ESFP: {
+                type: 'ESFP', title: '인생은 축제! 맥시멈 소비자', emoji: '🎪',
+                desc: '"내 인생은 내가 즐긴다!" SNS 핫플·트렌드 아이템·경험 소비를 사랑하는 당신! 기분 좋을 때도, 나쁠 때도 쇼핑합니다.',
+                strengths: ['삶의 행복 지수 최상위', '트렌드 리더', '긍정 에너지'],
+                weaknesses: ['재정 건전성 빨간불', '충동 소비 잦음'],
+                advice: '"카드 대신 체크카드로 바꿔보는 건 어떨까요? 💳"', bestMatch: 'ISTJ', worstMatch: 'INTJ', coupangLink: 'https://link.coupang.com/a/eoGi6Z',
+                imageUrl: 'assets/mbti_esfp_1776160187985.png'
+            },
+            ENTJ: {
+                type: 'ENTJ', title: 'CEO형 프리미엄 소비자', emoji: '👔',
+                desc: '비싸도 가치 있으면 사는 당신! 프리미엄 브랜드를 선호하되 가치 대비 합리적인지 꼼꼼히 따집니다. 소비가 자신의 이미지를 반영한다고 생각합니다.',
+                strengths: ['소비의 질이 높음', '자기 브랜딩 확실', '투자형 소비'],
+                weaknesses: ['과시처럼 보일 수 있음', '소비 기준이 높음'],
+                advice: '"브랜드 로고보다 진짜 나의 취향을 찾아보세요 🧭"', bestMatch: 'ISFP', worstMatch: 'ISFJ', coupangLink: 'https://link.coupang.com/a/eoFXiC',
+                imageUrl: 'assets/mbti_entj_1776160296091.png'
+            },
+            ENTP: {
+                type: 'ENTP', title: '트렌드 헌터 얼리어답터', emoji: '🚀',
+                desc: '새로 나온 거? 일단 사본다! 신제품·신기술·신규 서비스에 가장 먼저 뛰어드는 당신! "써보고 판단한다"가 모토입니다.',
+                strengths: ['트렌드 리더', '주변 인플루언서', '호기심 만렙'],
+                weaknesses: ['사 놓고 안 쓰는 물건 쌓임', '관심사 분산'],
+                advice: '"한 달에 새 카테고리 하나로 제한해 보세요 📦"', bestMatch: 'ISFJ', worstMatch: 'ISTJ', coupangLink: 'https://link.coupang.com/a/eoFZTR',
+                imageUrl: 'assets/mbti_entp_1776160308859.png'
+            },
+            ENFJ: {
+                type: 'ENFJ', title: '함께 행복한 소비 디렉터', emoji: '💫',
+                desc: '나도 좋고 너도 좋은 소비를 설계하는 당신! 좋은 것을 발견하면 적극 추천하고, 감성과 논리를 적절히 섞어 소비합니다.',
+                strengths: ['균형 잡힌 소비', '추천 능력 만렙', '조화로운 쇼핑'],
+                weaknesses: ['남의 의견에 휘둘릴 때', '불필요한 소비 유발'],
+                advice: '"남의 추천보다 내 마음의 소리를 먼저 들어보세요 🎧"', bestMatch: 'ISTP', worstMatch: 'INTP', coupangLink: 'https://link.coupang.com/a/eoF8bq',
+                imageUrl: 'assets/mbti_enfj_1776160321117.png'
+            },
+            ENFP: {
+                type: 'ENFP', title: '무지개 감성 쇼핑 요정', emoji: '🌈',
+                desc: '세상에 예쁜 게 너무 많아! 관심사가 워낙 다양해서 소비 범위도 넓은 당신! 쇼핑 자체가 에너지 충전의 원천이며 새로운 경험에 항상 열려있습니다.',
+                strengths: ['다채로운 삶', '풍부한 소비 경험', '빠른 결정력'],
+                weaknesses: ['장바구니가 항상 폭발 직전', '예산 초과 위험'],
+                advice: '"장바구니에 3일 이상 놔뒀다가 진짜 필요한 것만 결제하세요 🧹"', bestMatch: 'ISTJ', worstMatch: 'ISTP', coupangLink: 'https://link.coupang.com/a/eoF9df',
+                imageUrl: 'assets/mbti_enfp_1776160367289.png'
+            },
+        };
+
+        // Axis labels
+        const axisLabels = {
+            IE: { left: 'I 내적 만족', right: 'E 외적 표현' },
+            SN: { left: 'S 실용주의', right: 'N 감성주의' },
+            TF: { left: 'T 계획형', right: 'F 즉흥형' },
+            JP: { left: 'J 절약형', right: 'P 풍족형' },
+        };
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let currentQ = 0;
+        const answers = new Array(questions.length).fill(null);
+
+        // ============================================================
+        //  SCREEN MANAGEMENT
+        // ============================================================
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const el = document.getElementById(id);
+            el.classList.add('active');
+            // re-trigger animation
+            el.style.animation = 'none';
+            el.offsetHeight; // reflow
+            el.style.animation = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        //  START
+        // ============================================================
+        function startTest() {
+            currentQ = 0;
+            answers.fill(null);
+            renderQuestion();
+            showScreen('questionScreen');
+        }
+
+        // ============================================================
+        //  QUESTIONS
+        // ============================================================
+        function renderQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('qNumber').textContent = `Q${currentQ + 1}`;
+            document.getElementById('qText').textContent = q.question;
+            document.getElementById('progressLabel').textContent = `Q${currentQ + 1} / ${questions.length}`;
+            const pct = Math.round((currentQ / questions.length) * 100);
+            document.getElementById('progressPct').textContent = pct + '%';
+            document.getElementById('progressFill').style.width = pct + '%';
+
+            // back button
+            document.getElementById('btnBack').style.display = currentQ > 0 ? 'inline-flex' : 'none';
+
+            // choices
+            const container = document.getElementById('choices');
+            container.innerHTML = '';
+            q.choices.forEach((c, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn' + (answers[currentQ] === c.value ? ' selected' : '');
+                btn.innerHTML = `<span>${c.text}</span>`;
+                btn.onclick = () => selectChoice(c.value, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectChoice(value, btn) {
+            answers[currentQ] = value;
+            // highlight
+            document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            // auto advance
+            setTimeout(() => {
+                if (currentQ < questions.length - 1) {
+                    currentQ++;
+                    renderQuestion();
+                    // re-trigger card animation
+                    const card = document.querySelector('.q-card');
+                    card.style.animation = 'none';
+                    card.offsetHeight;
+                    card.style.animation = 'fadeSlideIn .4s ease-out';
+                } else {
+                    showLoading();
+                }
+            }, 400);
+        }
+
+        function goBack() {
+            if (currentQ > 0) {
+                currentQ--;
+                renderQuestion();
+            }
+        }
+
+        // ============================================================
+        //  LOADING
+        // ============================================================
+        function showLoading() {
+            showScreen('loadingScreen');
+            setTimeout(() => showResult(), 2200);
+        }
+
+        // ============================================================
+        //  RESULT
+        // ============================================================
+        function calculateType() {
+            const scores = { I: 0, E: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            answers.forEach((val, i) => { if (val) scores[val]++; });
+
+            let type = '';
+            type += scores.I >= scores.E ? 'I' : 'E';
+            type += scores.S >= scores.N ? 'S' : 'N';
+            type += scores.T >= scores.F ? 'T' : 'F';
+            type += scores.J >= scores.P ? 'J' : 'P';
+            return { type, scores };
+        }
+
+        function showResult() {
+            const { type, scores } = calculateType();
+            const r = results[type];
+            if (!r) return;
+
+            if (r.imageUrl) {
+                document.getElementById('resEmoji').innerHTML = `<img src="${r.imageUrl}" alt="${r.type} character"/>`;
+            } else {
+                document.getElementById('resEmoji').innerHTML = ''; // reset
+                document.getElementById('resEmoji').textContent = r.emoji;
+            }
+            document.getElementById('resType').textContent = r.type;
+            document.getElementById('resTitle').textContent = r.title;
+            document.getElementById('resDesc').textContent = r.desc;
+            document.getElementById('resAdvice').textContent = r.advice;
+            document.getElementById('resBest').textContent = r.bestMatch;
+            document.getElementById('resWorst').textContent = r.worstMatch;
+            document.getElementById('resCoupang').href = r.coupangLink || '#';
+
+            // strengths
+            const sEl = document.getElementById('resStrengths');
+            sEl.innerHTML = r.strengths.map(s => `<span class="pill good">${s}</span>`).join('');
+
+            // weaknesses
+            const wEl = document.getElementById('resWeaknesses');
+            wEl.innerHTML = r.weaknesses.map(w => `<span class="pill bad">${w}</span>`).join('');
+
+            // gauge bars
+            const gaugeList = document.getElementById('gaugeList');
+            gaugeList.innerHTML = '';
+            const axes = [
+                { key: 'IE', l: 'I', r: 'E' },
+                { key: 'SN', l: 'S', r: 'N' },
+                { key: 'TF', l: 'T', r: 'F' },
+                { key: 'JP', l: 'J', r: 'P' },
+            ];
+            axes.forEach(ax => {
+                const lScore = scores[ax.l];
+                const rScore = scores[ax.r];
+                const total = lScore + rScore || 1;
+                const lPct = Math.round((lScore / total) * 100);
+                const labels = axisLabels[ax.key];
+
+                const div = document.createElement('div');
+                div.className = 'gauge-item';
+                div.innerHTML = `
+      <div class="gauge-labels">
+        <span class="gauge-label-l">${labels.left}</span>
+        <span class="gauge-label-r">${labels.right}</span>
+      </div>
+      <div class="gauge-track">
+        <div class="gauge-fill" style="width:0%"></div>
+      </div>
+      <div class="gauge-pct">${lPct}% / ${100 - lPct}%</div>
+    `;
+                gaugeList.appendChild(div);
+
+                // animate
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        div.querySelector('.gauge-fill').style.width = lPct + '%';
+                    }, 100);
+                });
+            });
+
+            showScreen('resultScreen');
+        }
+
+        // ============================================================
+        //  SHARE
+        // ============================================================
+        function shareFacebook() {
+            const url = encodeURIComponent(location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareInstagram() {
+            const text = `나의 소비성향 MBTI 결과: ${document.getElementById('resType').textContent} - ${document.getElementById('resTitle').textContent}! 너도 테스트해봐! ${location.href}`;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('결과가 복사되었어요! 📸 인스타그램에 공유해보세요!');
+                const btn = document.getElementById('btnInstagram');
+                btn.classList.add('copied');
+                btn.textContent = '✅ 복사됨';
+
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = '📸 인스타그램';
+
+                    const ua = navigator.userAgent.toLowerCase();
+                    if (ua.indexOf("android") > -1) {
+                        window.location.href = "intent://instagram.com/#Intent;package=com.instagram.android;scheme=https;end";
+                    } else if (ua.indexOf("iphone") > -1 || ua.indexOf("ipad") > -1) {
+                        window.location.href = "instagram://";
+                        setTimeout(() => {
+                            window.location.href = "https://www.instagram.com/";
+                        }, 500);
+                    } else {
+                        const newWin = window.open("https://www.instagram.com/", "_blank");
+                        if (!newWin) window.location.href = "https://www.instagram.com/";
+                    }
+                }, 800);
+            }).catch(() => {
+                showToast('복사에 실패했어요 😢');
+                setTimeout(() => {
+                    window.open("https://www.instagram.com/", "_blank") || (window.location.href = "https://www.instagram.com/");
+                }, 800);
+            });
+        }
+
+        function shareTwitter() {
+            const type = document.getElementById('resType').textContent;
+            const title = document.getElementById('resTitle').textContent;
+            const text = encodeURIComponent(`나의 소비성향 MBTI는 ${type} - ${title}! 💸\n너도 테스트해봐!\n${location.href}`);
+            window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+        }
+
+        // ============================================================
+        //  TOAST
+        // ============================================================
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // ============================================================
+        //  RETRY
+        // ============================================================
+        function retry() {
+            currentQ = 0;
+            answers.fill(null);
+            showScreen('startScreen');
+        }
+    </script>
+</body>
+
+</html>
